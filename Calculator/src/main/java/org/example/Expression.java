@@ -28,13 +28,6 @@ public class Expression implements ArithmeticExpression{
 
 
     public int divide(ArithmeticExpression leftValue, ArithmeticExpression rightValue){
-         try {
-            return leftValue.evaluate()/ rightValue.evaluate();
-         }
-         catch (ArithmeticException e)
-         {
-             System.out.println("Error: " + e.getMessage());
-             return 0;
-         }
+        return leftValue.evaluate() / rightValue.evaluate();
     }
 }
