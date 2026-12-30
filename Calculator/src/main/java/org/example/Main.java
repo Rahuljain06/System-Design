@@ -56,14 +56,18 @@ public class Main {
             }
 
             // Evaluate the expression step by step
-            Number result = numbers.getFirst();
-            for (int i = 0; i < operators.size(); i++) {
-                Expression expression = new Expression(result, numbers.get(i + 1), operators.get(i));
-                result = new Number(expression.evaluate());
-            }
+            try {
+                Number result = numbers.getFirst();
+                for (int i = 0; i < operators.size(); i++) {
+                    Expression expression = new Expression(result, numbers.get(i + 1), operators.get(i));
+                    result = new Number(expression.evaluate());
+                }
 
-            // Output the final result
-            System.out.println("The result of the expression is: " + result.evaluate());
+                // Output the final result only when all operations succeed.
+                System.out.println("The result of the expression is: " + result.evaluate());
+            } catch (ArithmeticException e) {
+                System.out.println("Cannot evaluate expression: " + e.getMessage());
+            }
             scanner.nextLine();
         }
         scanner.close();
